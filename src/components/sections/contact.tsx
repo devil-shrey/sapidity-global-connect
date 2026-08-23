@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import emailjs from "@emailjs/browser";
 import { Globe, Mail, MapPin, Phone } from "lucide-react";
 import { toast } from "sonner";
 import { Reveal } from "@/components/site/reveal";
@@ -8,10 +9,14 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { company, services } from "@/lib/site-content";
 
+const EMAILJS_SERVICE_ID = "service_06xl5sl";
+const EMAILJS_TEMPLATE_ID = "template_0g0yrg3";
+const EMAILJS_PUBLIC_KEY = import.meta.env["VITE_EMAILJS_PUBLIC_KEY"] ?? "";
+
 export function Contact() {
   const [submitting, setSubmitting] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
@@ -25,23 +30,29 @@ export function Contact() {
     }
 
     setSubmitting(true);
-    const subject = `Enquiry from ${name}${data.get("company") ? ` — ${data.get("company")}` : ""}`;
-    const body = [
-      `Name: ${name}`,
-      `Company: ${data.get("company") || "-"}`,
-      `Email: ${email}`,
-      `Phone: ${data.get("phone") || "-"}`,
-      `Service interest: ${data.get("service") || "-"}`,
-      "",
-      "Message:",
-      message,
-    ].join("\n");
-
-    window.location.href = `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    toast.success("Opening your email app with the enquiry ready to send.");
-    form.reset();
-    setSubmitting(false);
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          name,
+          email,
+          message,
+          company: String(data.get("company") ?? ""),
+          phone: String(data.get("phone") ?? ""),
+          service: String(data.get("service") ?? ""),
+        },
+        { publicKey: EMAILJS_PUBLIC_KEY },
+      );
+      toast.success("Thanks — your enquiry has been sent.");
+      form.reset();
+    } catch {
+      toast.error("Could not send your enquiry. Please try again or email us directly.");
+    } finally {
+      setSubmitting(false);
+    }
   }
+
 
   return (
     <section id="contact" className="bg-background py-20 lg:py-28">
