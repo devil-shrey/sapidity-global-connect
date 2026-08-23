@@ -4,14 +4,14 @@ import { cn } from "@/lib/utils";
 export function Logo({ className, onDark = false }: { className?: string; onDark?: boolean }) {
   return (
     <span className={cn("flex items-center gap-3", className)}>
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-ink">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden">
         <img
           src={mark.url}
           alt=""
           aria-hidden="true"
           width={44}
           height={44}
-          className="h-11 w-11 object-contain"
+          className="h-11 w-11 object-contain mix-blend-screen"
         />
       </span>
       <span className="flex flex-col leading-none">
