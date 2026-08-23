@@ -120,11 +120,12 @@ export function Contact() {
                 disabled={submitting}
                 className="mt-7 w-full bg-gold px-8 py-4 text-xs font-bold tracking-[0.2em] text-accent-foreground uppercase transition-colors hover:bg-gold-soft disabled:opacity-70 sm:w-auto"
               >
-                Send Enquiry
+                {submitting ? "Sending…" : "Send Enquiry"}
               </button>
               <p className="mt-3 text-xs text-muted-foreground">
-                Your enquiry opens in your email app addressed to {company.email}.
+                Your enquiry is sent straight to {company.email}.
               </p>
+
             </form>
           </Reveal>
 
