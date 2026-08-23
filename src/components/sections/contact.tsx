@@ -56,7 +56,7 @@ export function Contact() {
           <Reveal>
             <form
               onSubmit={handleSubmit}
-              className="rounded-3xl border border-border bg-card p-7 shadow-soft sm:p-9"
+              className="border border-border bg-card p-7 sm:p-9"
             >
               <div className="grid gap-5 sm:grid-cols-2">
                 <div className="space-y-2">
@@ -107,7 +107,7 @@ export function Contact() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="mt-7 w-full rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-accent-foreground shadow-soft transition-transform hover:-translate-y-0.5 disabled:opacity-70 sm:w-auto"
+                className="mt-7 w-full bg-gold px-8 py-4 text-xs font-bold tracking-[0.2em] text-accent-foreground uppercase transition-colors hover:bg-gold-soft disabled:opacity-70 sm:w-auto"
               >
                 Send Enquiry
               </button>
@@ -118,17 +118,17 @@ export function Contact() {
           </Reveal>
 
           <Reveal delay={100}>
-            <div className="flex h-full flex-col justify-between gap-8 rounded-3xl bg-navy p-7 sm:p-9">
-              <div>
+            <div className="grain flex h-full flex-col justify-between gap-8 overflow-hidden bg-ink p-7 sm:p-9">
+              <div className="relative">
                 <p className="eyebrow text-gold">Head Office</p>
                 <ul className="mt-6 space-y-6">
                   <li className="flex gap-4">
                     <Phone className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
                     <div>
-                      <p className="text-xs tracking-[0.16em] text-navy-muted uppercase">Phone</p>
+                      <p className="text-xs tracking-[0.16em] text-ink-muted uppercase">Phone</p>
                       <a
                         href={company.phoneHref}
-                        className="text-sm font-medium text-navy-foreground hover:text-gold"
+                        className="text-sm font-medium text-ink-foreground hover:text-gold"
                       >
                         {company.phone}
                       </a>
@@ -137,10 +137,10 @@ export function Contact() {
                   <li className="flex gap-4">
                     <Mail className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
                     <div>
-                      <p className="text-xs tracking-[0.16em] text-navy-muted uppercase">Email</p>
+                      <p className="text-xs tracking-[0.16em] text-ink-muted uppercase">Email</p>
                       <a
                         href={`mailto:${company.email}`}
-                        className="text-sm font-medium text-navy-foreground hover:text-gold"
+                        className="text-sm font-medium text-ink-foreground hover:text-gold"
                       >
                         {company.email}
                       </a>
@@ -149,12 +149,12 @@ export function Contact() {
                   <li className="flex gap-4">
                     <Globe className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
                     <div>
-                      <p className="text-xs tracking-[0.16em] text-navy-muted uppercase">Website</p>
+                      <p className="text-xs tracking-[0.16em] text-ink-muted uppercase">Website</p>
                       <a
                         href="https://www.sapidity.in"
                         target="_blank"
                         rel="noreferrer"
-                        className="text-sm font-medium text-navy-foreground hover:text-gold"
+                        className="text-sm font-medium text-ink-foreground hover:text-gold"
                       >
                         {company.website}
                       </a>
@@ -163,8 +163,8 @@ export function Contact() {
                   <li className="flex gap-4">
                     <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
                     <div>
-                      <p className="text-xs tracking-[0.16em] text-navy-muted uppercase">Address</p>
-                      <p className="text-sm leading-relaxed text-navy-foreground">
+                      <p className="text-xs tracking-[0.16em] text-ink-muted uppercase">Address</p>
+                      <p className="text-sm leading-relaxed text-ink-foreground">
                         {company.address}
                       </p>
                     </div>
@@ -172,14 +172,14 @@ export function Contact() {
                 </ul>
               </div>
 
-              <div className="rounded-2xl border border-navy-foreground/12 bg-navy-foreground/5 p-5">
-                <p className="text-sm leading-relaxed text-navy-muted">
+              <div className="relative border border-ink-foreground/15 bg-ink-foreground/5 p-5">
+                <p className="text-sm leading-relaxed text-ink-muted">
                   Prefer to talk it through? Call our Pune desk — Monday to Saturday, 9:30 AM to
                   6:30 PM IST.
                 </p>
                 <a
                   href={company.phoneHref}
-                  className="mt-4 inline-flex rounded-full border border-gold px-5 py-2.5 text-sm font-semibold text-gold transition-colors hover:bg-gold hover:text-accent-foreground"
+                  className="mt-4 inline-flex border border-gold px-5 py-3 text-xs font-bold tracking-[0.16em] text-gold uppercase transition-colors hover:bg-gold hover:text-accent-foreground"
                 >
                   Call {company.phone}
                 </a>
