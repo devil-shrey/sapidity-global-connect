@@ -1,4 +1,4 @@
-import mark from "@/assets/sapidity-mark.png.asset.json";
+import mark from "@/assets/sapidity-mark.png";
 import { cn } from "@/lib/utils";
 
 export function Logo({ className, onDark = false }: { className?: string; onDark?: boolean }) {
