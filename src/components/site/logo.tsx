@@ -1,4 +1,4 @@
-import mark from "@/assets/sapidity-mark.png.asset.json";
+import mark from "@/assets/sapidity-mark.png";
 import { cn } from "@/lib/utils";
 
 export function Logo({ className, onDark = false }: { className?: string; onDark?: boolean }) {
@@ -6,7 +6,7 @@ export function Logo({ className, onDark = false }: { className?: string; onDark
     <span className={cn("flex items-center gap-3", className)}>
       <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden">
         <img
-          src={mark.url}
+          src={mark}
           alt=""
           aria-hidden="true"
           width={44}
