@@ -5,43 +5,56 @@ const pills = ["Freight Forwarding", "Shipping", "Customs Brokerage", "Supply Ch
 
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden bg-navy-deep">
-      <img
-        src={heroRoutes}
-        alt=""
-        aria-hidden="true"
-        width={1920}
-        height={1088}
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55"
-      />
+    <section id="top" className="relative overflow-hidden bg-ink">
+      {/* Masked route graphic panel — right side on desktop, full bleed on mobile */}
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-[52%]">
+        <img
+          src={heroRoutes}
+          alt=""
+          aria-hidden="true"
+          width={1920}
+          height={1088}
+          className="h-full w-full object-cover opacity-40 lg:opacity-60"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(90deg, var(--ink) 0%, color-mix(in oklab, var(--ink) 82%, transparent) 42%, color-mix(in oklab, var(--navy-deep) 45%, transparent) 100%)",
+          }}
+        />
+      </div>
       <div
-        className="absolute inset-0"
+        className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "linear-gradient(105deg, var(--navy-deep) 8%, color-mix(in oklab, var(--navy) 82%, transparent) 55%, color-mix(in oklab, var(--navy-deep) 70%, transparent) 100%)",
+            "linear-gradient(180deg, color-mix(in oklab, var(--ink) 88%, transparent) 0%, transparent 30%, color-mix(in oklab, var(--ink) 92%, transparent) 100%)",
         }}
       />
 
-      <div className="relative mx-auto max-w-7xl px-5 pt-36 pb-16 sm:pt-44 lg:px-8 lg:pt-48 lg:pb-24">
+      <div className="relative mx-auto max-w-7xl px-5 pt-36 pb-24 sm:pt-44 lg:px-8 lg:pt-52 lg:pb-32">
         <div className="max-w-3xl">
           <p className="eyebrow flex items-center gap-3 text-gold">
-            <span className="h-px w-8 bg-gold" />
+            <span className="h-px w-10 bg-gold" />
             Pune, India · Est. Global Trade Expertise
           </p>
-          <h1 className="mt-6 text-4xl leading-[1.08] font-extrabold tracking-tight text-navy-foreground sm:text-5xl lg:text-6xl">
-            Delivering excellence across{" "}
-            <span className="text-gold">oceans, borders &amp; continents.</span>
+
+          <h1 className="display mt-7 text-[3.4rem] text-ink-foreground sm:text-7xl lg:text-[6.2rem]">
+            Delivering excellence
+            <span className="mt-1 block text-gold">across oceans,</span>
+            <span className="mt-1 block">borders &amp; continents</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-navy-muted sm:text-lg">
+
+          <p className="mt-8 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
             A progressive freight forwarding &amp; integrated logistics company — moving cargo by
             sea, air, rail and road with transparency, speed and 18+ years of trade expertise.
           </p>
 
-          <ul className="mt-8 flex flex-wrap gap-2.5">
+          <ul className="mt-8 flex flex-wrap gap-2">
             {pills.map((pill) => (
               <li
                 key={pill}
-                className="rounded-full border border-navy-foreground/15 bg-navy-foreground/5 px-4 py-1.5 text-xs font-medium tracking-wide text-navy-foreground/90 backdrop-blur-sm"
+                className="border border-ink-foreground/20 px-4 py-2 text-[0.68rem] font-semibold tracking-[0.16em] text-ink-foreground/85 uppercase"
               >
                 {pill}
               </li>
@@ -51,34 +64,37 @@ export function Hero() {
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
               href="#contact"
-              className="rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-accent-foreground shadow-lift transition-transform hover:-translate-y-0.5"
+              className="bg-gold px-8 py-4 text-xs font-bold tracking-[0.2em] text-accent-foreground uppercase transition-colors hover:bg-gold-soft"
             >
               Get a Quote
             </a>
             <a
               href="#services"
-              className="rounded-full border border-navy-foreground/30 px-7 py-3.5 text-sm font-semibold text-navy-foreground transition-colors hover:border-gold hover:text-gold"
+              className="border border-ink-foreground/35 px-8 py-4 text-xs font-bold tracking-[0.2em] text-ink-foreground uppercase transition-colors hover:border-gold hover:text-gold"
             >
               Explore Services
             </a>
           </div>
 
-          <p className="mt-8 text-sm text-navy-muted">
-            <span className="font-semibold text-navy-foreground">Our promise:</span>{" "}
+          <p className="mt-9 text-sm text-ink-muted">
+            <span className="font-semibold text-ink-foreground">Our promise:</span>{" "}
             {company.promise}
           </p>
         </div>
+      </div>
 
-        <dl className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 lg:mt-20 lg:grid-cols-4">
+      {/* Bento stat strip overlapping the section edge */}
+      <div className="relative mx-auto -mb-px max-w-7xl px-5 lg:px-8">
+        <dl className="grid grid-cols-2 border-t border-l border-gold/25 lg:grid-cols-4">
           {heroStats.map((stat) => (
             <div
               key={stat.label}
-              className="rounded-2xl border border-navy-foreground/12 bg-navy-foreground/8 p-5 backdrop-blur-md"
+              className="border-r border-b border-gold/25 bg-ink-soft/70 p-6 backdrop-blur-sm transition-colors hover:bg-ink-soft lg:p-8"
             >
               <dt className="sr-only">{stat.label}</dt>
               <dd>
-                <span className="block text-2xl font-bold text-gold sm:text-3xl">{stat.value}</span>
-                <span className="mt-1 block text-[0.7rem] font-medium tracking-[0.16em] text-navy-muted uppercase">
+                <span className="display block text-4xl text-gold lg:text-5xl">{stat.value}</span>
+                <span className="mt-3 block text-[0.66rem] font-semibold tracking-[0.2em] text-ink-muted uppercase">
                   {stat.label}
                 </span>
               </dd>
