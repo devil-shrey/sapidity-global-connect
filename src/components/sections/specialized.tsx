@@ -8,7 +8,7 @@ const icons: LucideIcon[] = [FileCheck2, Warehouse, HardHat, Anchor];
 
 export function Specialized() {
   return (
-    <section className="bg-background py-20 lg:py-28">
+    <section className="bg-cream py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeading
           eyebrow="Specialized Services"
