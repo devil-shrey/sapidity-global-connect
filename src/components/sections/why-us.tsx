@@ -8,7 +8,7 @@ const icons: LucideIcon[] = [Globe2, Users, Cpu, IndianRupee, HeartHandshake, Ro
 
 export function WhyUs() {
   return (
-    <section id="why-us" className="bg-cream py-20 lg:py-28">
+    <section id="why-us" className="bg-background py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeading
           eyebrow="Why Choose Sapidity"
