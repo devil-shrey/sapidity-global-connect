@@ -18,7 +18,7 @@ export function Values() {
 
         <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
           {values.map((value, i) => {
-            const Icon = icons[i];
+            const Icon = icons[i] ?? ShieldCheck;
             return (
               <Reveal as="li" key={value.title} delay={i * 70}>
                 <article className="group h-full rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
