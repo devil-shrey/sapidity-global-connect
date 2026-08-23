@@ -118,8 +118,8 @@ export function Contact() {
           </Reveal>
 
           <Reveal delay={100}>
-            <div className="flex h-full flex-col justify-between gap-8 rounded-3xl bg-navy p-7 sm:p-9">
-              <div>
+            <div className="grain flex h-full flex-col justify-between gap-8 overflow-hidden bg-ink p-7 sm:p-9">
+              <div className="relative">
                 <p className="eyebrow text-gold">Head Office</p>
                 <ul className="mt-6 space-y-6">
                   <li className="flex gap-4">
