@@ -30,7 +30,10 @@ export function Specialized() {
                   </h3>
                   <ul className="mt-4 space-y-2.5">
                     {item.points.map((point) => (
-                      <li key={point} className="flex gap-3 text-sm text-muted-foreground">
+                      <li
+                        key={point}
+                        className="flex gap-3 text-sm text-muted-foreground group-hover:text-ink-muted"
+                      >
                         <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
                         {point}
                       </li>
