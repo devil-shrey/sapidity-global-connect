@@ -16,16 +16,18 @@ export function Specialized() {
           intro="Customs, warehousing, project cargo and break bulk — the specialist work that sets us apart."
         />
 
-        <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-14 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
           {specialized.map((item, i) => {
             const Icon = icons[i] ?? FileCheck2;
             return (
               <Reveal as="li" key={item.title} delay={i * 70}>
-                <article className="h-full rounded-2xl border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-navy text-gold">
+                <article className="group h-full bg-card p-8 transition-colors hover:bg-ink">
+                  <span className="inline-flex h-12 w-12 items-center justify-center bg-ink text-gold transition-colors group-hover:bg-gold group-hover:text-accent-foreground">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-5 text-lg font-bold text-foreground">{item.title}</h3>
+                  <h3 className="display mt-6 text-2xl text-foreground group-hover:text-ink-foreground">
+                    {item.title}
+                  </h3>
                   <ul className="mt-4 space-y-2.5">
                     {item.points.map((point) => (
                       <li key={point} className="flex gap-3 text-sm text-muted-foreground">
