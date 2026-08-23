@@ -4,8 +4,8 @@ import { industries } from "@/lib/site-content";
 
 export function Industries() {
   return (
-    <section className="bg-navy py-20 lg:py-28">
-      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+    <section className="grain relative overflow-hidden bg-ink py-20 lg:py-28">
+      <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeading
           eyebrow="Industries We Serve"
           title="Across Sectors, Across Supply Chains"
@@ -14,14 +14,19 @@ export function Industries() {
           align="center"
         />
 
-        <Reveal className="mt-12">
-          <ul className="flex flex-wrap justify-center gap-3">
-            {industries.map((industry) => (
+        <Reveal className="mt-14">
+          <ul className="grid gap-px border border-ink-foreground/15 bg-ink-foreground/15 sm:grid-cols-2 lg:grid-cols-4">
+            {industries.map((industry, i) => (
               <li
                 key={industry}
-                className="rounded-full border border-navy-foreground/15 bg-navy-foreground/5 px-5 py-2.5 text-sm font-medium text-navy-foreground/90 transition-colors hover:border-gold hover:text-gold"
+                className="group flex items-baseline gap-4 bg-ink px-6 py-6 transition-colors hover:bg-gold"
               >
-                {industry}
+                <span className="display text-sm text-gold group-hover:text-accent-foreground">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="text-sm font-medium tracking-wide text-ink-foreground/90 group-hover:text-accent-foreground">
+                  {industry}
+                </span>
               </li>
             ))}
           </ul>
