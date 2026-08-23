@@ -30,20 +30,26 @@ export function Capabilities() {
           intro="Sea · Air · Rail · Road — the four modes we move on, and what each one gives you."
         />
 
-        <div className="mt-14 space-y-6">
+        <div className="mt-14 space-y-4">
           {modes.map((mode, i) => {
             const Icon = icons[i] ?? Ship;
             return (
               <Reveal key={mode.title} delay={40}>
-                <article className="grid gap-8 rounded-3xl border border-border bg-card p-7 shadow-soft lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] lg:p-10">
+                <article className="grid gap-8 border border-border bg-card p-7 transition-colors hover:border-gold lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1fr)] lg:p-10">
                   <div>
-                    <span
-                      className={`inline-flex h-12 w-12 items-center justify-center rounded-xl ${toneBg[mode.tone]} ${toneText[mode.tone]}`}
-                    >
-                      <Icon className="h-6 w-6" aria-hidden="true" />
-                    </span>
-                    <h3 className="mt-5 text-2xl font-bold text-foreground">{mode.title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    <div className="flex items-start justify-between gap-4">
+                      <span
+                        className={`inline-flex h-14 w-14 items-center justify-center ${toneBg[mode.tone]} ${toneText[mode.tone]}`}
+                      >
+                        <Icon className="h-6 w-6" aria-hidden="true" />
+                      </span>
+                      <span className="display text-4xl text-border">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <h3 className="display mt-6 text-3xl text-foreground">{mode.title}</h3>
+                    <span className="mt-4 block h-px w-12 bg-gold" />
+                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                       {mode.intro}
                     </p>
                   </div>
