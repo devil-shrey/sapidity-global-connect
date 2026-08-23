@@ -26,7 +26,7 @@ export function Values() {
                 as="li"
                 key={value.title}
                 delay={i * 70}
-                className={featured ? "sm:col-span-2" : undefined}
+                className={featured ? "sm:col-span-2" : ""}
               >
                 <article
                   className={
