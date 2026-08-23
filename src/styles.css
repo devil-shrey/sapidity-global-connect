@@ -74,20 +74,26 @@
 :root {
   --radius: 0.75rem;
 
-  --navy: oklch(0.238 0.037 249);
-  --navy-deep: oklch(0.185 0.032 249);
+  /* True black — matches the logo mark background (#0d0d0d) */
+  --ink: oklch(0.15 0 0);
+  --ink-soft: oklch(0.205 0 0);
+  --ink-foreground: oklch(0.975 0.006 90);
+  --ink-muted: oklch(0.735 0.004 90);
+
+  --navy: oklch(0.222 0.036 251);
+  --navy-deep: oklch(0.172 0.03 251);
   --navy-foreground: oklch(0.975 0.006 90);
-  --navy-muted: oklch(0.76 0.018 250);
+  --navy-muted: oklch(0.755 0.018 250);
   --gold: oklch(0.749 0.135 82);
   --gold-soft: oklch(0.86 0.09 85);
-  --cream: oklch(0.972 0.007 85);
+  --cream: oklch(0.966 0.009 86);
 
-  --sea: oklch(0.62 0.075 200);
-  --air: oklch(0.66 0.1 240);
-  --rail: oklch(0.63 0.095 155);
-  --road: oklch(0.7 0.14 55);
+  --sea: oklch(0.66 0.045 200);
+  --air: oklch(0.69 0.055 240);
+  --rail: oklch(0.68 0.05 155);
+  --road: oklch(0.73 0.075 60);
 
-  --background: oklch(0.99 0.003 85);
+  --background: oklch(0.985 0.005 86);
   --foreground: oklch(0.238 0.037 249);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.238 0.037 249);
