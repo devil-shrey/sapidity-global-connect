@@ -7,20 +7,20 @@ export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden bg-ink">
       {/* Masked route graphic panel — right side on desktop, full bleed on mobile */}
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-[52%]">
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-[62%]">
         <img
           src={heroRoutes}
           alt=""
           aria-hidden="true"
           width={1920}
           height={1088}
-          className="h-full w-full object-cover opacity-40 lg:opacity-60"
+          className="h-full w-full object-cover opacity-70 lg:opacity-90"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(90deg, var(--ink) 0%, color-mix(in oklab, var(--ink) 82%, transparent) 42%, color-mix(in oklab, var(--navy-deep) 45%, transparent) 100%)",
+              "linear-gradient(90deg, var(--ink) 0%, color-mix(in oklab, var(--ink) 62%, transparent) 45%, transparent 100%)",
           }}
         />
       </div>
@@ -28,11 +28,12 @@ export function Hero() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, color-mix(in oklab, var(--ink) 88%, transparent) 0%, transparent 30%, color-mix(in oklab, var(--ink) 92%, transparent) 100%)",
+            "linear-gradient(180deg, color-mix(in oklab, var(--ink) 70%, transparent) 0%, transparent 35%, color-mix(in oklab, var(--ink) 75%, transparent) 100%)",
         }}
       />
 
-      <div className="relative mx-auto max-w-7xl px-5 pt-36 pb-24 sm:pt-44 lg:px-8 lg:pt-52 lg:pb-32">
+      <div className="relative mx-auto max-w-7xl px-5 pt-24 pb-20 sm:pt-28 lg:px-8 lg:pt-32 lg:pb-24">
+
         <div className="max-w-3xl">
           <p className="eyebrow flex items-center gap-3 text-gold">
             <span className="h-px w-10 bg-gold" />

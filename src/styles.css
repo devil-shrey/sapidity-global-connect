@@ -74,11 +74,11 @@
 :root {
   --radius: 0.75rem;
 
-  /* True black — matches the logo mark background (#0d0d0d) */
-  --ink: oklch(0.15 0 0);
-  --ink-soft: oklch(0.205 0 0);
+  /* Lighter navy base for header, hero and dark bands */
+  --ink: oklch(0.245 0.042 253);
+  --ink-soft: oklch(0.305 0.042 253);
   --ink-foreground: oklch(0.975 0.006 90);
-  --ink-muted: oklch(0.735 0.004 90);
+  --ink-muted: oklch(0.78 0.022 250);
 
   --navy: oklch(0.222 0.036 251);
   --navy-deep: oklch(0.172 0.03 251);
