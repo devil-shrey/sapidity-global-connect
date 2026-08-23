@@ -56,7 +56,7 @@ export function Contact() {
           <Reveal>
             <form
               onSubmit={handleSubmit}
-              className="rounded-3xl border border-border bg-card p-7 shadow-soft sm:p-9"
+              className="border border-border bg-card p-7 sm:p-9"
             >
               <div className="grid gap-5 sm:grid-cols-2">
                 <div className="space-y-2">
