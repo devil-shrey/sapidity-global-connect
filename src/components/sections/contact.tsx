@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from "react";
-import emailjs from "@emailjs/browser";
 import { Globe, Mail, MapPin, Phone } from "lucide-react";
 import { toast } from "sonner";
 import { Reveal } from "@/components/site/reveal";
@@ -8,10 +7,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { company, services } from "@/lib/site-content";
-
-const EMAILJS_SERVICE_ID = "service_06xl5sl";
-const EMAILJS_TEMPLATE_ID = "template_0g0yrg3";
-const EMAILJS_PUBLIC_KEY = import.meta.env["VITE_EMAILJS_PUBLIC_KEY"] ?? "";
 
 export function Contact() {
   const [submitting, setSubmitting] = useState(false);
@@ -31,19 +26,25 @@ export function Contact() {
 
     setSubmitting(true);
     try {
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        {
+      const response = await fetch("http://localhost:8084/api/enquiries", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
           name,
           email,
           message,
           company: String(data.get("company") ?? ""),
           phone: String(data.get("phone") ?? ""),
-          service: String(data.get("service") ?? ""),
-        },
-        { publicKey: EMAILJS_PUBLIC_KEY },
-      );
+          serviceInterest: String(data.get("service") ?? ""),
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Request failed with status ${response.status}`);
+      }
+
       toast.success("Thanks — your enquiry has been sent.");
       form.reset();
     } catch {
@@ -87,7 +88,7 @@ export function Contact() {
                   <Input id="phone" name="phone" type="tel" placeholder="+91 00000 00000" />
                 </div>
                 <div className="space-y-2 sm:col-span-2">
-                  <Label htmlFor="service">Service interest</Label>
+                  <Label htmlFor="serviceInterest">Service interest</Label>
                   <select
                     id="service"
                     name="service"
