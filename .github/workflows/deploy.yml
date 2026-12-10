@@ -33,10 +33,11 @@ jobs:
       - name: Resolve base path
         id: base
         run: |
-          if [ "${{ github.event.repository.name }}" = "${{ github.repository_owner }}.github.io" ]; then
+          BASE_PATH="${{ steps.pages.outputs.base_path }}"
+          if [ -z "$BASE_PATH" ] || [ "$BASE_PATH" = "/" ]; then
             echo "path=/" >> "$GITHUB_OUTPUT"
           else
-            echo "path=/${{ github.event.repository.name }}/" >> "$GITHUB_OUTPUT"
+            echo "path=${BASE_PATH%/}/" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Production build
