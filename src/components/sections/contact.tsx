@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { company, services } from "@/lib/site-content";
+import { API_BASE_URL } from "@/lib/api";
 
 export function Contact() {
   const [submitting, setSubmitting] = useState(false);
@@ -26,7 +27,7 @@ export function Contact() {
 
     setSubmitting(true);
     try {
-      const response = await fetch("https://sapidity-backend-production.up.railway.app/api/enquiries", {
+      const response = await fetch(`${API_BASE_URL}/api/enquiries`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -54,7 +55,6 @@ export function Contact() {
     }
   }
 
-
   return (
     <section id="contact" className="bg-background py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
@@ -66,10 +66,7 @@ export function Contact() {
 
         <div className="mt-14 grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
           <Reveal>
-            <form
-              onSubmit={handleSubmit}
-              className="border border-border bg-card p-7 sm:p-9"
-            >
+            <form onSubmit={handleSubmit} className="border border-border bg-card p-7 sm:p-9">
               <div className="grid gap-5 sm:grid-cols-2">
                 <div className="space-y-2">
                   <Label htmlFor="name">Name *</Label>
@@ -81,7 +78,13 @@ export function Contact() {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="email">Email *</Label>
-                  <Input id="email" name="email" type="email" required placeholder="you@company.com" />
+                  <Input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="you@company.com"
+                  />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="phone">Phone</Label>
@@ -126,7 +129,6 @@ export function Contact() {
               <p className="mt-3 text-xs text-muted-foreground">
                 Your enquiry is sent straight to {company.email}.
               </p>
-
             </form>
           </Reveal>
 
