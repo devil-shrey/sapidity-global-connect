@@ -1,4 +1,5 @@
 import { Logo } from "@/components/site/logo";
+import { AdminLoginDialog } from "@/components/site/admin-login-dialog";
 import { company, navLinks } from "@/lib/site-content";
 
 export function SiteFooter() {
@@ -57,10 +58,11 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-ink-foreground/12 pt-6">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-ink-foreground/12 pt-6">
           <p className="text-xs text-ink-muted">
             Copyright © {new Date().getFullYear()} {company.name} | Pune, India
           </p>
+          <AdminLoginDialog className="text-xs text-ink-muted underline-offset-4 transition-colors hover:text-gold hover:underline" />
         </div>
       </div>
     </footer>
