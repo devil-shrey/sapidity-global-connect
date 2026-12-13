@@ -14,6 +14,8 @@ export function Hero() {
           aria-hidden="true"
           width={1920}
           height={1088}
+          fetchPriority="high"
+          decoding="async"
           className="h-full w-full object-cover opacity-70 lg:opacity-90"
         />
         <div

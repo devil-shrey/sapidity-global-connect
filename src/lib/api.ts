@@ -72,6 +72,42 @@ export async function fetchEnquiries(token: string): Promise<Enquiry[]> {
   );
 }
 
+export const ENQUIRY_STATUSES: EnquiryStatus[] = [
+  "CAPTURED",
+  "RECEIVED",
+  "IN_PROGRESS",
+  "RESPONDED",
+  "CLOSED",
+];
+
+// The backend PUT replaces every field from the request body, so send the full enquiry.
+export async function updateEnquiryStatus(
+  token: string,
+  enquiry: Enquiry,
+  status: EnquiryStatus,
+): Promise<Enquiry> {
+  const response = await fetch(`${API_BASE_URL}/api/enquiries/${enquiry.id}`, {
+    method: "PUT",
+    headers: {
+      Authorization: token,
+      Accept: "application/json",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      name: enquiry.name,
+      company: enquiry.company,
+      email: enquiry.email,
+      phone: enquiry.phone,
+      serviceInterest: enquiry.serviceInterest,
+      message: enquiry.message,
+      status,
+    }),
+  });
+  if (response.status === 401 || response.status === 403) throw new UnauthorizedError();
+  if (!response.ok) throw new Error(`Update failed with status ${response.status}`);
+  return (await response.json()) as Enquiry;
+}
+
 // Backend sends zoneless LocalDateTime values stored in UTC.
 export function parseApiDate(value: string): Date {
   return new Date(/[zZ]|[+-]\d{2}:?\d{2}$/.test(value) ? value : `${value}Z`);
